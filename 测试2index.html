@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>医用耗材SPD智能管理平台</title>
+  <style>
+    /* 全局重置与字体 */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      background-color: #02020a; /* 极深黑蓝背景 */
+      color: #ffffff;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* 3D DNA Canvas 背景层 */
+    #dnaCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    /* 玻璃拟态主容器 */
+    .main-container {
+      width: 950px;
+      max-width: 95%;
+      padding: 40px;
+      background: rgba(10, 20, 40, 0.55); /* 更深邃的半透明背景 */
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(0, 255, 200, 0.15);
+      border-radius: 24px;
+      box-shadow: 0 0 60px rgba(0, 255, 200, 0.08), inset 0 0 30px rgba(0, 255, 200, 0.03);
+      text-align: center;
+      animation: fadeIn 1.5s ease-out;
+    }
+
+    /* 标题样式 - 医疗科技绿 */
+    h1 {
+      font-size: 2.6rem;
+      margin-bottom: 30px;
+      color: #00ffc8; /* 医疗科技青绿 */
+      text-shadow: 0 0 20px rgba(0, 255, 200, 0.5);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    /* 视频容器 */
+    .video-container {
+      margin: 0 auto 35px;
+      width: 100%;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 255, 200, 0.3);
+      box-shadow: 0 0 30px rgba(0, 255, 200, 0.1);
+    }
+    video { width: 100%; display: block; }
+
+    /* 按钮网格布局 */
+    .module-grid {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    /* 科幻医疗风格按钮 */
+    .module-btn, .back-btn {
+      padding: 16px 30px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(0, 255, 200, 0.1), rgba(0, 150, 255, 0.1));
+      border: 1px solid rgba(0, 255, 200, 0.3);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      letter-spacing: 1px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0, 255, 200, 0.05);
+    }
+
+    /* 按钮悬停特效 */
+    .module-btn:hover, .back-btn:hover {
+      background: linear-gradient(135deg, rgba(0, 255, 200, 0.3), rgba(0, 150, 255, 0.3));
+      box-shadow: 0 0 25px rgba(0, 255, 200, 0.5);
+      transform: translateY(-4px);
+      border-color: #00ffc8;
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.15);
+      font-size: 14px;
+      padding: 12px 30px;
+    }
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+
+    /* 页面淡入动画 */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 移动端适配 */
+    @media (max-width: 768px) {
+      .main-container { padding: 25px; }
+      h1 { font-size: 1.8rem; flex-direction: column; }
+      .module-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 3D DNA 动态背景 Canvas -->
+  <canvas id="dnaCanvas"></canvas>
+
+  <div class="main-container">
+    <h1>
+      <!-- 医疗科技 DNA 图标 -->
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C12 2 8 6 8 12C8 18 12 22 12 22" stroke="#00FFC8" stroke-width="2" stroke-linecap="round"/>
+        <path d="M12 2C12 2 16 6 16 12C16 18 12 22 12 22" stroke="#00FFC8" stroke-width="2" stroke-linecap="round"/>
+        <path d="M8 8H16" stroke="#00FFC8" stroke-width="2" stroke-linecap="round"/>
+        <path d="M8 16H16" stroke="#00FFC8" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="2" fill="#00FFC8"/>
+      </svg>
+      医用耗材SPD智能管理平台
+    </h1>
+    
+    <div class="video-container">
+      <video id="avatarVideo" controls autoplay muted playsinline>
+        您的浏览器不支持 HTML5 视频。
+      </video>
+    </div>
+
+    <div class="module-grid" id="moduleGrid">
+      <button class="module-btn" data-module="intro">🏥 SPD整体介绍</button>
+      <button class="module-btn" data-module="module1">🏗️ 中心库建设</button>
+      <button class="module-btn" data-module="module2">💎 高值耗材管理</button>
+      <button class="module-btn" data-module="module3">📦 低值耗材管理</button>
+    </div>
+    
+    <button class="back-btn" id="backBtn">🔙 返回主界面</button>
+  </div>
+
+  <script>
+    // ================== SPD 视频播放逻辑 ==================
+    // 注意：请将下方的示例视频链接替换为您本地的 SPD 专业视频文件路径（如 "videos/spd_intro.mp4"）
+    const videos = {
+      intro: "https://media.w3.org/2010/05/sintel/trailer.mp4", // 替换为：医用耗材SPD整体介绍
+      module1: "https://www.w3schools.com/html/mov_bbb.mp4",   // 替换为：SPD中心库建设
+      module2: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4", // 替换为：高值耗材管理
+      module3: "https://media.w3.org/2010/05/sintel/trailer.mp4"  // 替换为：低值耗材管理
+    };
+
+    const videoElement = document.getElementById('avatarVideo');
+
+    function playVideo(key) { 
+      if(videos[key]) {
+        videoElement.src = videos[key];
+        videoElement.play();
+      }
+    }
+
+    document.querySelectorAll('.module-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playVideo(btn.dataset.module);
+      });
+    });
+
+    document.getElementById('backBtn').addEventListener('click', () => playVideo('intro'));
+    playVideo('intro');
+
+
+    // ================== 3D DNA 双螺旋粒子背景特效 ==================
+    const canvas = document.getElementById('dnaCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    let width, height;
+    let particles = [];
+    let time = 0;
+
+    // 调整画布尺寸
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // DNA 粒子类
+    class DnaParticle {
+      constructor(index, total, strand) {
+        this.index = index;
+        this.total = total;
+        this.strand = strand; // 0 或 1，代表双螺旋的两条链
+        this.baseY = (index / total) * height; // 粒子在Y轴的基础分布
+        this.size = Math.random() * 2 + 1.5;
+        // 医疗科技青绿色
+        this.color = `rgba(0, 255, 200, ${Math.random() * 0.5 + 0.3})`; 
+      }
+
+      update() {
+        // 计算DNA双螺旋的3D投影效果
+        const ySpacing = height / this.total;
+        const y = this.baseY + (time * 20) % ySpacing; // 缓慢向上浮动
+        
+        // 螺旋半径和周期
+        const radius = 120;
+        const frequency = 0.015;
+        const angle = this.index * 0.3 + time * 0.05;
+        
+        // 核心：正弦波模拟双螺旋的X轴和Z轴（Z轴通过缩放和透明度模拟）
+        const xOffset = Math.sin(angle + (this.strand * Math.PI)) * radius;
+        const zDepth = Math.cos(angle + (this.strand * Math.PI)); // 模拟深度 (-1 到 1)
+        
+        this.x = width / 2 + xOffset;
+        this.y = y;
+        
+        // 根据深度调整粒子大小和透明度，产生3D纵深感
+        this.currentSize = this.size * (zDepth + 2) * 0.8; 
+        this.currentAlpha = (zDepth + 2) / 3;
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.currentSize, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(0, 255, 200, ${this.currentAlpha})`;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = '#00ffc8';
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    // 初始化 DNA 粒子群
+    function initParticles() {
+      particles = [];
+      const particleCount = 80; // 每条链的粒子数量
+      for (let i = 0; i < particleCount; i++) {
+        // 创建双链
+        particles.push(new DnaParticle(i, particleCount, 0));
+        particles.push(new DnaParticle(i, particleCount, 1));
+      }
+    }
+    initParticles();
+
+    // 动画循环
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      time += 1;
+
+      // 绘制连线（模拟碱基对）
+      for (let i = 0; i < particles.length; i += 2) {
+        const p1 = particles[i];
+        const p2 = particles[i + 1];
+        
+        // 只有当两个粒子都在视野前方时才画连线，增强3D感
+        if (p1.currentAlpha > 0.5) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(0, 255, 200, ${0.15 * p1.currentAlpha})`;
+          ctx.lineWidth = 1;
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+        }
+      }
+
+      // 绘制粒子
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
+
+
